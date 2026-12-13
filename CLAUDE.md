@@ -6,8 +6,9 @@
 
 도메인이 최상위, 계층은 그 아래다. 한 도메인의 코드는 한 폴더 안에서 끝난다.
 ```
-App.tsx              앱 시작점(프로젝트 루트) — 스플래시 유지·폰트, Providers 로 Router 를 감싼다
-src/app/             Providers.tsx(전역 프로바이더 조립) + Router.tsx(React Navigation Stack 선언 + 딥링크 매핑) + lib/prepareApp.ts(시작 1회 부수효과 — App.tsx 가 부수효과 import)
+App.tsx              루트 컴포넌트(프로젝트 루트) — Providers 로 Router 를 감싸 그리기만 한다. 훅·상태·전역 호출을 두지 않는다
+index.js             진입 파일 — prepareApp 을 부수효과 import 하고 App 을 등록한다
+src/app/             Providers.tsx(전역 프로바이더 조립 — StrictMode·SafeArea·ViewSettings·NavigationContainer, 도메인을 import 하지 않는다) + providerConfig.ts(딥링크 매핑) + Router.tsx(React Navigation Stack 선언) + lib/prepareApp.ts(시작 1회 부수효과 — 스플래시 유지·알림 핸들러, index.js 가 부수효과 import)
 src/<도메인>/        ticket · scan · manual · draw · alert · round · home · onboarding · settings — 도메인 이름이 곧 폴더 이름
 │   screens/         화면 조립만. 훅 1개 호출 + JSX (상태 0). default export + *.styles.ts
 │   components/      이 도메인만 쓰는 표현 컴포넌트 + *.styles.ts
@@ -98,7 +99,7 @@ src/ads/             광고 설정·컴포넌트 (자기완결 선택 모듈)
 
 아래는 에이전트가 먼저 바꾸지 않는다. 바꿀 까닭이 생기면 선택지를 보이고 사용자가 정한다.
 
-- 시작 흐름: `App.tsx`, `src/app/lib/prepareApp.ts`, 첫 화면을 고르는 Bootstrap 화면
+- 시작 흐름: `index.js`, `App.tsx`, `src/app/lib/prepareApp.ts`, 첫 화면을 고르는 Bootstrap 화면
 - 권한: 카메라, 알림, Android 정시 알람(`SCHEDULE_EXACT_ALARM`)을 묻는 시점과 `app.json` 의 권한 문구
 - API 필드: 동행복권 회차 조회 응답의 DTO(`src/draw/types`). 필드 이름은 서버 그대로 둔다
 - 빌드/배포 설정: `app.json`, `app.config.ts`, `.env` 의 AdMob id, prebuild, EAS

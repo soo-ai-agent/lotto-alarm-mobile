@@ -7,8 +7,9 @@
 참조는 `screens → hooks → services → api·storage → lib` 한 방향이다. 규칙의 정본은 [CLAUDE.md](../CLAUDE.md) 다.
 
 ```
-App.tsx           앱 시작점 — 스플래시 유지, Providers 로 Router 를 감싼다
-src/app/          Providers.tsx(전역 프로바이더) · Router.tsx(Stack 선언 + 딥링크 매핑) · lib/prepareApp.ts(시작 1회 준비)
+index.js          진입 파일 — prepareApp 을 가져오고 App 을 등록한다
+App.tsx           루트 컴포넌트 — Providers 로 Router 를 감싸 그리기만 한다
+src/app/          Providers.tsx(전역 프로바이더) · providerConfig.ts(딥링크 매핑) · Router.tsx(Stack 선언) · lib/prepareApp.ts(시작 1회 준비)
 src/ticket/       용지 핵심 — 저장·ticketService·QR 파싱, 용지 카드·넘기기·삭제 확인·받는 방법 시트 (scan·manual·home 이 소비)
 src/scan/         QR 스캔 화면 — 카메라·확인 시트·중복 안내·카메라 권한 거부 안내
 src/manual/       번호 직접 입력 화면 — 게임 탭·번호 칸·번호판
@@ -17,7 +18,7 @@ src/alert/        추첨 결과 알림 — 권한·주간 예약, 첫 저장 뒤
 src/round/        회차 이동·회차 선택 시트 — 회차 목록·내가 구매한 회차 필터
 src/home/         홈 화면 조립 — useHome, 홈 조각 컴포넌트 (ticket·draw·round 를 소비)
 src/onboarding/   진입 판정·온보딩 — Bootstrap·Onboarding 화면
-src/settings/     설정·라이선스 화면 — 알림 켜기/끄기·화면 모드·글자 크기, 앱 전체 모양(ViewSettingsProvider)
+src/settings/     설정·라이선스 화면 — 알림 켜기/끄기·화면 모드·글자 크기
 src/common/       여러 도메인이 쓰는 것 — 로또 규칙·회차 주기·HTTP·ServiceError·
                   번호 공·버튼·시트·탭·아이콘·디자인 토큰·내장 DB(SQLite)
 src/ads/          AdMob 배너 (자기완결 선택 모듈)
@@ -31,7 +32,7 @@ docs/             문서와 문서용 캡처(images/)
 
 ## 화면과 주소
 
-화면 목록과 딥링크 매핑은 `src/app/Router.tsx` 한 곳에 있다.
+화면 목록은 `src/app/Router.tsx`, 딥링크 매핑은 `src/app/providerConfig.ts` 에 있다. 화면을 더하면 둘을 함께 늘린다.
 
 | 화면 | 파일 | 주소 |
 |---|---|---|

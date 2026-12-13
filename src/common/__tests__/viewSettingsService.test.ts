@@ -1,8 +1,8 @@
-import { loadViewSettings, saveColorMode, saveTextSize } from '../services/settingsService';
-import { writeSetting } from '../../common/storage/settingsStorage';
-import { getDatabase } from '../../common/storage/database';
-import { ColorMode, TextSize } from '../../common/enums/viewSettings';
-import { SettingKey } from '../../common/enums/storage';
+import { loadViewSettings, saveColorMode, saveTextSize } from '../services/viewSettingsService';
+import { writeSetting } from '../storage/settingsStorage';
+import { getDatabase } from '../storage/database';
+import { ColorMode, TextSize } from '../enums/viewSettings';
+import { SettingKey } from '../enums/storage';
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 // jest 는 expo-sqlite 대신 stubs/sqlite.js(진짜 SQLite)를 써서 파일 안의 테스트가 DB 를 함께 쓴다

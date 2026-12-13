@@ -1,6 +1,6 @@
-import { readSetting, writeSetting } from '../../common/storage/settingsStorage';
-import { ColorMode, DEFAULT_TEXT_SIZE, TextSize } from '../../common/enums/viewSettings';
-import { SettingKey } from '../../common/enums/storage';
+import { readSetting, writeSetting } from '../storage/settingsStorage';
+import { ColorMode, DEFAULT_TEXT_SIZE, TextSize } from '../enums/viewSettings';
+import { SettingKey } from '../enums/storage';
 
 interface SavedViewSettings {
   colorMode: ColorMode;

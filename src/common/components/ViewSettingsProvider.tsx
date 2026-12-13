@@ -1,7 +1,7 @@
 import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { ViewSettingsContext } from '../../common/design/viewSettingsContext';
-import type { ViewSettings } from '../../common/design/viewSettingsContext';
+import { ViewSettingsContext } from '../design/viewSettingsContext';
+import type { ViewSettings } from '../design/viewSettingsContext';
 import { useViewSettings } from '../hooks/useViewSettings';
 
 interface ViewSettingsProviderProps {

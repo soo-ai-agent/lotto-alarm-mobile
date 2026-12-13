@@ -17,10 +17,14 @@ export interface ViewSettings {
   onChangeTextSize: (size: TextSize) => void;
 }
 
+function failOutsideProvider(): never {
+  throw new Error('ViewSettingsProvider 안에서만 쓴다');
+}
+
 export const ViewSettingsContext = createContext<ViewSettings>({
   isDarkMode: false,
   colorMode: ColorMode.SYSTEM,
   textSize: DEFAULT_TEXT_SIZE,
-  onChangeColorMode: () => undefined,
-  onChangeTextSize: () => undefined,
+  onChangeColorMode: failOutsideProvider,
+  onChangeTextSize: failOutsideProvider,
 });
