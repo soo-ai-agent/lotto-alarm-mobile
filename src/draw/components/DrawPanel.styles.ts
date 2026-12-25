@@ -4,6 +4,9 @@ import type { Theme } from '../../common/design/tokens';
 const PRIZE_ROW_MIN_HEIGHT: number = 56;
 /** 당첨번호와 보너스 번호 사이 '+' 가 차지하는 폭 */
 const PLUS_WIDTH: number = 14;
+const LOGO_SIZE: number = 28;
+const LOGO_TILE_SIZE: number = 32;
+const LOGO_TILE_RADIUS: number = 8;
 
 export const drawPanelStyles = (theme: Theme) => ({
   panel: {
@@ -25,6 +28,18 @@ export const drawPanelStyles = (theme: Theme) => ({
     borderRadius: radius.card,
     backgroundColor: theme.tint,
   },
+  /** 남은 시간 카드의 첫 줄 — 앱 마크(알려 주는 종)와 무엇까지 남았는지 */
+  countdownLabel: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space.sm },
+  /** 로고가 남색이라 다크에서는 밝은 타일 위에 둔다 */
+  logoTile: {
+    width: LOGO_TILE_SIZE,
+    height: LOGO_TILE_SIZE,
+    borderRadius: LOGO_TILE_RADIUS,
+    backgroundColor: theme.logoBg,
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
+  },
+  logo: { width: LOGO_SIZE, height: LOGO_SIZE },
   label: { ...typeScale.body, color: theme.muted, textAlign: 'center' as const },
   timeLeft: { ...typeScale.amount, ...tabularNumbers, color: theme.strong, textAlign: 'center' as const },
   note: { ...typeScale.caption, color: theme.muted, textAlign: 'center' as const },

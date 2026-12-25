@@ -49,6 +49,8 @@ export const lightTheme = {
   ballOff: '#EEF0F3',
   /** 못 맞힌 공 테두리, 시트 손잡이, 꺼진 스위치, 꺼진 아이콘 */
   outline: '#C9CED6',
+  /** 로고 심볼 뒤 타일 — 로고가 남색이라 다크에서만 밝은 타일을 깐다 */
+  logoBg: 'transparent',
 } as const;
 
 export type Theme = { [K in keyof typeof lightTheme]: string };
@@ -68,6 +70,7 @@ export const darkTheme: Theme = {
   danger: '#FF7A70',
   ballOff: '#2A2E35',
   outline: '#3A3F47',
+  logoBg: '#E8EAED',
 };
 
 /** 간격은 4의 배수. screen 은 화면 좌우 여백 */

@@ -1,5 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
+import { Image } from 'expo-image';
 import { AppText } from '../../common/components/AppText';
 import { Ball } from '../../common/components/Ball';
 import { TextButton } from '../../common/components/TextButton';
@@ -10,6 +11,8 @@ import { DrawPanelKind } from '../enums/drawPanel';
 import { DrawPanelMessages } from '../enums/messages';
 import { drawPanelStyles } from './DrawPanel.styles';
 import type { DrawPanelContent } from '../lib/drawPanel';
+
+const LOGO_SYMBOL = require('../../../assets/logo-symbol.png');
 
 interface DrawPanelProps {
   content: DrawPanelContent;
@@ -24,7 +27,12 @@ export function DrawPanel({ content, onRetry }: DrawPanelProps): React.ReactElem
     case DrawPanelKind.COUNTDOWN:
       return (
         <View accessibilityLabel={DrawPanelMessages.LABEL} style={styles.countdown}>
-          <AppText style={styles.label}>{content.label}</AppText>
+          <View style={styles.countdownLabel}>
+            <View style={styles.logoTile}>
+              <Image source={LOGO_SYMBOL} style={styles.logo} accessible={false} />
+            </View>
+            <AppText style={styles.label}>{content.label}</AppText>
+          </View>
           <AppText style={styles.timeLeft}>{content.timeLeft}</AppText>
           <AppText style={styles.note}>{content.note}</AppText>
         </View>
