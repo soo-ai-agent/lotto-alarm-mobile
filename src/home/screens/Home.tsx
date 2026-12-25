@@ -4,7 +4,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useHome, type HomeView } from '../hooks/useHome';
 import { useStyles } from '../../common/design/useStyles';
 import { homeStyles } from './Home.styles';
-import { HomeTopBar } from '../components/HomeTopBar';
 import { MyTickets } from '../components/MyTickets';
 import { Button } from '../../common/components/Button';
 import { UnderlineTabs } from '../../common/components/UnderlineTabs';
@@ -26,7 +25,6 @@ export default function HomeScreen(): React.ReactElement {
   return (
     <View style={styles.screen}>
       <SafeAreaView style={styles.screen}>
-        <HomeTopBar onOpenSettings={view.onOpenSettings} />
         <ScrollView
           contentContainerStyle={styles.scroll}
           refreshControl={<RefreshControl refreshing={view.isRefreshing} onRefresh={view.onRefresh} />}
@@ -44,6 +42,9 @@ export default function HomeScreen(): React.ReactElement {
               <Button label={HomeMessages.ADD_TICKET_CTA} kind={ButtonKind.PRIMARY} onPress={view.onOpenScan} />
             </View>
           )}
+          <View style={styles.settings}>
+            <Button label={HomeMessages.OPEN_SETTINGS} kind={ButtonKind.QUIET} onPress={view.onOpenSettings} />
+          </View>
         </ScrollView>
         {view.isAdVisible && <AdBanner />}
       </SafeAreaView>

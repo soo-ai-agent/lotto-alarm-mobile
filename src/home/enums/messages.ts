@@ -1,5 +1,4 @@
 export enum HomeMessages {
-  LOGO = '행운의 로또 알리미',
   OPEN_SETTINGS = '설정',
   MY_TICKETS = '내 용지',
   MY_TICKETS_COUNT = '내 용지 {count}장',

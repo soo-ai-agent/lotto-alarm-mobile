@@ -7,4 +7,5 @@ export const homeStyles = (theme: Theme) => ({
   scroll: { paddingBottom: space.xl },
   drawTabs: { marginTop: space.sm, marginHorizontal: space.screen },
   cta: { paddingTop: space.xl, paddingHorizontal: space.screen },
+  settings: { paddingTop: space.md, paddingHorizontal: space.screen },
 });
