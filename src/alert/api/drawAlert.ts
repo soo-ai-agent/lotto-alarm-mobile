@@ -54,18 +54,6 @@ export async function scheduleWeeklyAlert(alert: WeeklyAlert): Promise<void> {
   });
 }
 
-/** 주간 예약과 겹치지 않게 고정 id 를 쓰지 않는다 */
-export async function scheduleAlertInSeconds(title: string, body: string, seconds: number): Promise<void> {
-  await Notifications.scheduleNotificationAsync({
-    content: { title, body },
-    trigger: {
-      type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
-      seconds,
-      repeats: false,
-    },
-  });
-}
-
 export async function hasScheduledAlert(): Promise<boolean> {
   const scheduled: Notifications.NotificationRequest[] = await Notifications.getAllScheduledNotificationsAsync();
   return scheduled.some((notification) => notification.identifier === DRAW_ALERT_ID);

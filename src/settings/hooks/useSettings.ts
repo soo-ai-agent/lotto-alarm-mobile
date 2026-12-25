@@ -2,7 +2,6 @@ import { useContext } from 'react';
 import { Linking } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useDrawAlert, type DrawAlertView } from '../../alert/hooks/useDrawAlert';
-import { useDevTools, type DevToolsView } from './useDevTools';
 import { ViewSettingsContext, type ViewSettings } from '../../common/design/viewSettingsContext';
 import { ColorMode, TextSize } from '../../common/enums/viewSettings';
 import { ColorModeMessages, SettingsLinks, TextSizeMessages } from '../enums/messages';
@@ -14,8 +13,6 @@ export interface SettingsView {
   isAlertOn: boolean;
   colorModeOptions: SelectOption[];
   textSizeOptions: SelectOption[];
-  isDevBuild: boolean;
-  devTools: DevToolsView;
   onChangeAlert: (isOn: boolean) => void;
   onOpenLicenses: () => void;
   onOpenPrivacy: () => void;
@@ -26,7 +23,6 @@ export function useSettings(): SettingsView {
   const navigation: StackNavigation = useNavigation();
   const drawAlert: DrawAlertView = useDrawAlert();
   const viewSettings: ViewSettings = useContext(ViewSettingsContext);
-  const devTools: DevToolsView = useDevTools();
 
   const colorModeOptions: SelectOption[] = [];
   for (const mode of Object.values(ColorMode)) {
@@ -47,8 +43,6 @@ export function useSettings(): SettingsView {
     isAlertOn: drawAlert.isScheduled,
     colorModeOptions,
     textSizeOptions,
-    isDevBuild: __DEV__,
-    devTools,
     onChangeAlert: drawAlert.onChangeAlert,
     onOpenLicenses: () => navigation.navigate(Route.LICENSES),
     onOpenPrivacy: () => void Linking.openURL(SettingsLinks.PRIVACY),

@@ -9,16 +9,12 @@ import { useStyles } from '../../common/design/useStyles';
 import { IconName } from '../../common/enums/icon';
 import { useSettings, type SettingsView } from '../hooks/useSettings';
 import { settingsStyles } from './Settings.styles';
-import { DevTools } from '../components/DevTools';
-import { Celebration } from '../../draw/components/Celebration';
 import { SettingsMessages } from '../enums/messages';
-import type { CelebrationState } from '../../common/types/lotto';
 
 /** 묶음 이름으로 나누고 줄 사이 선은 쓰지 않는다 */
 export default function SettingsScreen(): React.ReactElement {
   const view: SettingsView = useSettings();
   const styles = useStyles(settingsStyles);
-  const celebrationState: CelebrationState = view.devTools.celebrationState;
 
   return (
     <View style={styles.screen}>
@@ -60,14 +56,8 @@ export default function SettingsScreen(): React.ReactElement {
             <Icon name={IconName.CHEVRON_RIGHT} size={styles.linkIconSize} color={styles.linkIconColor} />
           </Pressable>
           <AppText style={styles.notice}>{SettingsMessages.UNOFFICIAL}</AppText>
-
-          {view.isDevBuild && <DevTools {...view.devTools} />}
         </ScrollView>
       </SafeAreaView>
-
-      {celebrationState.isShown && (
-        <Celebration celebration={celebrationState.celebration} onDismiss={view.devTools.onDismissCelebration} />
-      )}
     </View>
   );
 }

@@ -7,16 +7,6 @@ export const NUMBERS_PER_GAME = 6;
 export const MIN_NUMBER = 1;
 export const MAX_NUMBER = 45;
 
-/** 1~3등은 회차마다 당첨금이 달라 0 이다 */
-const FIXED_PRIZE: Record<Rank, number> = {
-  [Rank.NONE]: 0,
-  [Rank.FIRST]: 0,
-  [Rank.SECOND]: 0,
-  [Rank.THIRD]: 0,
-  [Rank.FOURTH]: 50000,
-  [Rank.FIFTH]: 5000,
-};
-
 export function judgeGame(numbers: number[], draw: Draw): GameVerdict {
   const matched: number[] = numbers.filter((number) => draw.numbers.includes(number));
   const hasBonus: boolean = numbers.includes(draw.bonus);
@@ -94,10 +84,6 @@ function isBetterRank(candidate: Rank, current: Rank): boolean {
     return false;
   }
   return current === Rank.NONE || candidate < current;
-}
-
-export function fixedPrizeOf(rank: Rank): number {
-  return FIXED_PRIZE[rank];
 }
 
 export function isHighlightRank(rank: Rank): boolean {

@@ -28,14 +28,6 @@ export enum TextSizeMessages {
   LARGE = '크게',
 }
 
-export enum DevToolsMessages {
-  TITLE = '개발 도구',
-  CELEBRATION = '당첨 연출 보기',
-  ALERT = '추첨 알림 보내기',
-  ALERT_BODY = '누르고 앱을 내리면 5초 뒤 배너가 떠요',
-  ONBOARDING = '온보딩 다시 보기',
-}
-
 export enum LicensesMessages {
   TITLE = '오픈소스 라이선스',
   VERSION = '버전 {version}',

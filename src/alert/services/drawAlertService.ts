@@ -4,7 +4,6 @@ import {
   readPermission,
   requestExactAlarm,
   requestPermission,
-  scheduleAlertInSeconds,
   scheduleWeeklyAlert,
 } from '../api/drawAlert';
 import { readSetting, writeSetting } from '../../common/storage/settingsStorage';
@@ -57,22 +56,6 @@ async function requestExactAlarmOnce(): Promise<void> {
   }
   await writeSetting(SettingKey.EXACT_ALARM_ASKED, 'true');
   await requestExactAlarm();
-}
-
-/** 개발 도구에서만 쓴다 — 앱을 내린 뒤 배너를 보려면 몇 초의 여유가 필요하다 */
-const PREVIEW_DELAY_SECONDS: number = 5;
-
-/** 토요일을 기다리지 않고 추첨 알림을 한 번 보낸다 */
-export async function previewDrawAlert(): Promise<void> {
-  const permission: AlertPermission = toPermission(await requestPermission());
-  if (permission !== AlertPermission.GRANTED) {
-    return;
-  }
-  await scheduleAlertInSeconds(
-    DrawAlertMessages.NOTIFICATION_TITLE,
-    DrawAlertMessages.NOTIFICATION_BODY,
-    PREVIEW_DELAY_SECONDS,
-  );
 }
 
 export function isDrawAlertScheduled(): Promise<boolean> {
