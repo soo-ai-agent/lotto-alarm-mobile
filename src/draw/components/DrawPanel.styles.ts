@@ -28,8 +28,7 @@ export const drawPanelStyles = (theme: Theme) => ({
     borderRadius: radius.card,
     backgroundColor: theme.tint,
   },
-  /** 남은 시간 카드의 첫 줄 — 앱 마크(알려 주는 종)와 무엇까지 남았는지 */
-  countdownLabel: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space.sm },
+  cardLabel: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space.sm },
   /** 로고가 남색이라 다크에서는 밝은 타일 위에 둔다 */
   logoTile: {
     width: LOGO_TILE_SIZE,
@@ -48,6 +47,7 @@ export const drawPanelStyles = (theme: Theme) => ({
     // 글자를 키워도 보너스 번호까지 한 줄에 들어가도록 옆 여백을 줄인다
     paddingHorizontal: space.md,
     alignItems: 'center' as const,
+    gap: space.md,
     borderRadius: radius.card,
     backgroundColor: theme.tint,
   },

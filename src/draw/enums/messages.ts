@@ -23,6 +23,7 @@ export enum DrawPanelMessages {
   DRAWING = '지금 추첨 중이에요',
   DRAWING_NOTE = '결과가 나오면 자동으로 확인해요',
   CHECKING = '결과를 확인하고 있어요',
+  NUMBERS_LABEL = '당첨번호',
   /** 당첨번호 여섯 개와 보너스 번호 사이 */
   PLUS = '+',
   PRIZE_PENDING = '당첨금은 아직 발표 전이에요',

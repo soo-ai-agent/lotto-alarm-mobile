@@ -27,12 +27,7 @@ export function DrawPanel({ content, onRetry }: DrawPanelProps): React.ReactElem
     case DrawPanelKind.COUNTDOWN:
       return (
         <View accessibilityLabel={DrawPanelMessages.LABEL} style={styles.countdown}>
-          <View style={styles.countdownLabel}>
-            <View style={styles.logoTile}>
-              <Image source={LOGO_SYMBOL} style={styles.logo} accessible={false} />
-            </View>
-            <AppText style={styles.label}>{content.label}</AppText>
-          </View>
+          <CardLabel label={content.label} />
           <AppText style={styles.timeLeft}>{content.timeLeft}</AppText>
           <AppText style={styles.note}>{content.note}</AppText>
         </View>
@@ -58,6 +53,19 @@ export function DrawPanel({ content, onRetry }: DrawPanelProps): React.ReactElem
         </View>
       );
   }
+}
+
+/** 파랑 카드의 첫 줄 — 앱 마크(알려 주는 종)와 카드가 무엇을 보이는지 */
+function CardLabel({ label }: { label: string }): React.ReactElement {
+  const styles = useStyles(drawPanelStyles);
+  return (
+    <View style={styles.cardLabel}>
+      <View style={styles.logoTile}>
+        <Image source={LOGO_SYMBOL} style={styles.logo} accessible={false} />
+      </View>
+      <AppText style={styles.label}>{label}</AppText>
+    </View>
+  );
 }
 
 const DRAWN_NUMBER_COUNT: number = 6;
@@ -91,6 +99,7 @@ function DrawnNumbers({ content }: { content: NumbersContent }): React.ReactElem
   }
   return (
     <View accessibilityLabel={DrawPanelMessages.LABEL} style={styles.numbers}>
+      <CardLabel label={DrawPanelMessages.NUMBERS_LABEL} />
       <View style={styles.balls}>
         {balls}
         <View style={styles.bonus}>
