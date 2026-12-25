@@ -86,6 +86,9 @@ src/ads/             광고 설정·컴포넌트 (자기완결 선택 모듈)
 
 - 스킬은 `.claude/agent-skills`(git submodule)에 있고 `.claude/skills` 의 링크로 읽는다.
 - `.claude/skills` 의 링크가 끊겨 있으면 `git submodule update --init` 을 먼저 실행한다.
+- 링크하는 그룹은 `common typescript react react-native` 다. React Query 를 쓰지 않으므로
+  `layer-domain-hooks-use-query`, `layer-domain-hooks-use-mutation` 은 링크하지 않는다.
+  `apply.sh` 를 다시 돌리면 이 둘이 다시 생기니 지운다.
 - 스킬과 이 문서가 어긋나면 이 문서를 따른다. 스킬 본문은 여기서 고치지 않는다.
 
 ## 검사 명령
