@@ -14,7 +14,6 @@ import { toDrawState } from '../../common/lib/lottoRules';
 import { toDrawPanel, type DrawPanelContent } from '../../draw/lib/drawPanel';
 import { DrawPanelKind } from '../../draw/enums/drawPanel';
 import { DrawStatus } from '../../common/enums/lotto';
-import { HomeMessages } from '../enums/messages';
 import { Route } from '../../common/enums/routes';
 import type { RootStackParamList, StackNavigation } from '../../common/types/navigation';
 import type { CelebrationState, DrawState, Ticket } from '../../common/types/lotto';
@@ -29,7 +28,6 @@ export interface HomeView extends PullToRefresh {
   drawTabs: SelectOption[];
   drawPanel: DrawPanelContent;
   myTickets: MyTicketsView;
-  ctaLabel: string;
   isAdVisible: boolean;
   celebrationState: CelebrationState;
   onRetry: () => void;
@@ -77,7 +75,7 @@ export function useHome(): HomeView {
     hasFetchFailed: drawCheck.inlineErrorMessage !== '',
   });
   const myTickets: MyTicketsView = useMyTickets({
-    round, isCurrentRound: roundSelect.isCurrentRound, tickets: roundTickets, drawState,
+    round, tickets: roundTickets, drawState,
     requestedTicketId: params?.ticketId ?? params?.registeredTicketId ?? '',
     onDeleted: () => void ticketStore.load(),
   });
@@ -86,10 +84,6 @@ export function useHome(): HomeView {
   if (drawState.status === DrawStatus.DRAWN) {
     drawTabs = drawTab.tabs;
   }
-  let ctaLabel: string = HomeMessages.REGISTER_CTA;
-  if (roundTickets.length > 0) {
-    ctaLabel = HomeMessages.ADD_TICKET_CTA;
-  }
   const isSheetOpen: boolean =
     roundSelect.sheet.isVisible || myTickets.ticketDelete.state.isOpen || myTickets.payoutGuide.state.isOpen;
   // 조회에 실패했거나 시트·축하 연출이 떠 있는 동안에는 광고를 보이지 않는다
@@ -97,8 +91,8 @@ export function useHome(): HomeView {
   const isAdVisible: boolean = !hasFetchFailureNotice && !isSheetOpen && !drawCheck.celebrationState.isShown;
 
   return {
-    isReady, roundNav: roundSelect.nav, roundSelectSheet: roundSelect.sheet, drawTabs, drawPanel, myTickets, ctaLabel,
-    isAdVisible, celebrationState: drawCheck.celebrationState,
+    isReady, roundNav: roundSelect.nav, roundSelectSheet: roundSelect.sheet, drawTabs, drawPanel, myTickets, isAdVisible,
+    celebrationState: drawCheck.celebrationState,
     ...pullToRefresh,
     onRetry: () => void runCheck(''),
     onDismissCelebration: drawCheck.dismissCelebration,

@@ -18,6 +18,7 @@ export const buttonStyles = (theme: Theme) => {
     [ButtonKind.QUIET]: theme.muted,
   };
   return {
+    iconSize: 22,
     button: (kind: ButtonKind, disabled: boolean) => {
       let minHeight: number = size.textButton;
       if (kind === ButtonKind.PRIMARY || kind === ButtonKind.DANGER) {
@@ -31,6 +32,8 @@ export const buttonStyles = (theme: Theme) => {
         minHeight,
         paddingHorizontal: space.md,
         borderRadius: radius.control,
+        flexDirection: 'row' as const,
+        gap: space.sm,
         alignItems: 'center' as const,
         justifyContent: 'center' as const,
         backgroundColor,

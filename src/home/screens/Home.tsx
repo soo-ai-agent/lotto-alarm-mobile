@@ -14,6 +14,7 @@ import { RoundSelectSheet } from '../../round/components/RoundSelectSheet';
 import { DrawPanel } from '../../draw/components/DrawPanel';
 import { Celebration } from '../../draw/components/Celebration';
 import { DrawTabMessages } from '../../draw/enums/messages';
+import { HomeMessages } from '../enums/messages';
 import { TicketDeleteSheet } from '../../ticket/components/TicketDeleteSheet';
 import { PayoutSheet } from '../../ticket/components/PayoutSheet';
 import { AdBanner } from '../../ads/AdBanner';
@@ -37,10 +38,12 @@ export default function HomeScreen(): React.ReactElement {
             </View>
           )}
           <DrawPanel content={view.drawPanel} onRetry={view.onRetry} />
-          {view.isReady && <MyTickets {...view.myTickets} />}
-          <View style={styles.cta}>
-            <Button label={view.ctaLabel} kind={ButtonKind.PRIMARY} onPress={view.onOpenScan} />
-          </View>
+          {view.isReady && <MyTickets {...view.myTickets} onRegister={view.onOpenScan} />}
+          {view.myTickets.cards.length > 0 && (
+            <View style={styles.cta}>
+              <Button label={HomeMessages.ADD_TICKET_CTA} kind={ButtonKind.PRIMARY} onPress={view.onOpenScan} />
+            </View>
+          )}
         </ScrollView>
         {view.isAdVisible && <AdBanner />}
       </SafeAreaView>

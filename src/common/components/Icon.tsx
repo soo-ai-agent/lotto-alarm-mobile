@@ -10,6 +10,7 @@ const ICON_SOURCES: Record<IconName, number> = {
   [IconName.CLOSE]: require('../../../assets/icons/close.png'),
   [IconName.CHECK]: require('../../../assets/icons/check.png'),
   [IconName.SETTINGS]: require('../../../assets/icons/settings.png'),
+  [IconName.CAMERA]: require('../../../assets/icons/camera.png'),
   [IconName.CAMERA_OFF]: require('../../../assets/icons/camera-off.png'),
 };
 

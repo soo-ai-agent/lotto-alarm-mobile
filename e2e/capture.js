@@ -43,7 +43,8 @@ const NUMBERS = {
   none: [1, 2, 4, 5, 6, 8],
 };
 
-const EMPTY_TITLE = '이 회차에 등록한 용지가 없어요';
+const EMPTY_TITLE = '추첨 뒤 결과를 알려 드려요';
+const EMPTY_TITLE_DRAWN = '당첨 결과를 바로 확인해요';
 const CELEBRATION_DISMISS = '화면을 누르면 닫혀요';
 
 const results = [];
@@ -224,9 +225,9 @@ function deleteButton(page) {
   return page.getByRole('button', { name: '용지 1 삭제' }).locator('visible=true').first();
 }
 
-/** 홈 아래의 주요 버튼 — 용지가 없으면 '용지 등록', 있으면 '용지 추가' */
+/** 홈 아래의 주요 버튼 — 용지가 없으면 'QR로 용지 찍기', 있으면 '용지 추가' */
 function registerButton(page) {
-  return page.getByRole('button', { name: /^용지 (등록|추가)$/ }).locator('visible=true').first();
+  return page.getByRole('button', { name: /^(QR로 용지 찍기|용지 추가)$/ }).locator('visible=true').first();
 }
 
 async function openScan(page) {
@@ -589,7 +590,7 @@ async function main() {
   await scenario(browser, '회차 이동 (용지 없는 회차)', { draws: [1236] }, async (page, capture) => {
     await page.getByRole('button', { name: '이전 회차' }).locator('visible=true').first().click({ timeout: 8000 });
     await settle(page, 600);
-    await expectVisible(page, ['1236회차', '당첨번호', EMPTY_TITLE]);
+    await expectVisible(page, ['1236회차', '당첨번호', EMPTY_TITLE_DRAWN]);
 
     await openRoundSheet(page);
     await expectVisible(page, ['회차 선택', '1236회', '1235회']);
@@ -598,7 +599,7 @@ async function main() {
     // 1235 는 저장돼 있지 않다 — 고르면 실제로 조회해야 번호가 나온다
     await tap(page, '1235회');
     await settle(page, 1200);
-    await expectVisible(page, ['1235회차', '당첨번호', EMPTY_TITLE]);
+    await expectVisible(page, ['1235회차', '당첨번호', EMPTY_TITLE_DRAWN]);
     for (const number of DRAWS[1235].numbers) {
       await page.getByText(String(number), { exact: true }).locator('visible=true').first().waitFor({ timeout: 8000 });
     }

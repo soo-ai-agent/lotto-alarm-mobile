@@ -8,6 +8,7 @@ import { ticketPageWidth } from '../../ticket/lib/ticketCarouselLayout';
 import { fillMessage } from '../../common/lib/fillMessage';
 import { countWonTickets, sortForHome } from '../lib/homeTickets';
 import { EmptyTicketsMessages, HomeMessages } from '../enums/messages';
+import { DrawStatus } from '../../common/enums/lotto';
 import type { RefObject } from 'react';
 import type { DrawState, Ticket } from '../../common/types/lotto';
 
@@ -16,8 +17,8 @@ export interface MyTicketsView {
   title: string;
   /** 2장 이상이고 당첨 용지가 있을 때만 '당첨 1장', 아니면 빈 문자열 */
   wonLabel: string;
-  /** 용지가 없을 때 빈 상태에 덧붙이는 둘째 줄 — 이번 회차가 아니면 빈 문자열 */
-  emptyBody: string;
+  /** 용지가 없을 때 찍으면 얻는 것 — 추첨 전과 뒤가 다르다 */
+  emptyTitle: string;
   cards: TicketCardView[];
   selectedIndex: number;
   pagerRef: RefObject<ScrollView | null>;
@@ -28,7 +29,6 @@ export interface MyTicketsView {
 
 interface MyTicketsSource {
   round: number;
-  isCurrentRound: boolean;
   /** 이 회차에 등록한 용지 */
   tickets: Ticket[];
   drawState: DrawState;
@@ -39,7 +39,7 @@ interface MyTicketsSource {
 
 /** 홈의 내 용지 — 옆으로 넘겨 한 장씩 보고, 카드에서 지우거나 당첨금 받는 방법을 연다 */
 export function useMyTickets(source: MyTicketsSource): MyTicketsView {
-  const { round, isCurrentRound, tickets, drawState, requestedTicketId, onDeleted } = source;
+  const { round, tickets, drawState, requestedTicketId, onDeleted } = source;
   const { width: windowWidth } = useWindowDimensions();
   const cards: TicketCardView[] = toTicketCards(sortForHome(tickets, drawState), drawState);
   const carousel: TicketCarousel = useTicketCarousel(cards, requestedTicketId);
@@ -56,12 +56,12 @@ export function useMyTickets(source: MyTicketsSource): MyTicketsView {
       wonLabel = fillMessage(HomeMessages.WON_TICKETS, { count: wonCount });
     }
   }
-  let emptyBody: string = '';
-  if (isCurrentRound) {
-    emptyBody = EmptyTicketsMessages.CURRENT_ROUND_BODY;
+  let emptyTitle: string = EmptyTicketsMessages.BEFORE_DRAW;
+  if (drawState.status === DrawStatus.DRAWN) {
+    emptyTitle = EmptyTicketsMessages.AFTER_DRAW;
   }
   return {
-    title, wonLabel, emptyBody, cards, selectedIndex: carousel.selectedIndex, pagerRef, pager, ticketDelete,
+    title, wonLabel, emptyTitle, cards, selectedIndex: carousel.selectedIndex, pagerRef, pager, ticketDelete,
     payoutGuide,
   };
 }
