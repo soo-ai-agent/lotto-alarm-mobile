@@ -6,6 +6,7 @@ import { useDrawTab, type DrawTabView } from '../../draw/hooks/useDrawTab';
 import {
   useRoundSelect, type RoundNavView, type RoundSelect, type RoundSelectSheetView
 } from '../../round/hooks/useRoundSelect';
+import { useRoundSwipe, type RoundSwipeHandlers } from '../../round/hooks/useRoundSwipe';
 import { useMyTickets, type MyTicketsView } from './useMyTickets';
 import { useNow } from './useNow';
 import { usePullToRefresh, type PullToRefresh } from './usePullToRefresh';
@@ -23,6 +24,8 @@ export interface HomeView extends PullToRefresh {
   /** 저장된 용지를 읽기 전에는 내 용지 자리를 비워 둔다 — 빈 상태가 잠깐 보였다 사라지지 않게 */
   isReady: boolean;
   roundNav: RoundNavView;
+  /** 화면을 좌우로 끌어 회차를 옮긴다 */
+  roundSwipe: RoundSwipeHandlers;
   roundSelectSheet: RoundSelectSheetView;
   /** 세부 메뉴는 추첨이 끝난 회차에만 보인다 — 아니면 빈 목록 */
   drawTabs: SelectOption[];
@@ -49,6 +52,7 @@ export function useHome(): HomeView {
     ticketStore.tickets, drawCheck.draws, thisRound, params?.round ?? thisRound,
   );
   const round: number = roundSelect.selectedRound;
+  const roundSwipe: RoundSwipeHandlers = useRoundSwipe(roundSelect.nav);
   const { loadRound } = drawCheck;
 
   const runCheck = (registeredTicketId: string): Promise<void> => {
@@ -91,8 +95,8 @@ export function useHome(): HomeView {
   const isAdVisible: boolean = !hasFetchFailureNotice && !isSheetOpen && !drawCheck.celebrationState.isShown;
 
   return {
-    isReady, roundNav: roundSelect.nav, roundSelectSheet: roundSelect.sheet, drawTabs, drawPanel, myTickets, isAdVisible,
-    celebrationState: drawCheck.celebrationState,
+    isReady, roundNav: roundSelect.nav, roundSwipe, roundSelectSheet: roundSelect.sheet, drawTabs, drawPanel, myTickets,
+    isAdVisible, celebrationState: drawCheck.celebrationState,
     ...pullToRefresh,
     onRetry: () => void runCheck(''),
     onDismissCelebration: drawCheck.dismissCelebration,

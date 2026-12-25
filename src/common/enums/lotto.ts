@@ -38,8 +38,8 @@ export enum BallLook {
   FILLED = 'FILLED',
   /** 스캔 확인 시트의 저장 전 번호 — 회색 면 안의 흰 공 */
   PLAIN = 'PLAIN',
-  /** 못 맞힌 번호 — 테두리만 */
-  OUTLINED = 'OUTLINED',
+  /** 못 맞힌 번호 — 공 없이 숫자만 */
+  MISSED = 'MISSED',
   /** 2등을 만든 보너스 번호 — 색 공에 파란 테 */
   BONUS = 'BONUS',
 }

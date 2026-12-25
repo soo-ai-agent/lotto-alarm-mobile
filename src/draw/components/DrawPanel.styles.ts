@@ -40,6 +40,17 @@ export const drawPanelStyles = (theme: Theme) => ({
     justifyContent: 'center' as const,
   },
   logo: { width: LOGO_SIZE, height: LOGO_SIZE },
+  /** 당첨번호도 남은 시간과 같은 옅은 파랑 카드에 담아 아래 내 용지 카드와 가른다 */
+  numbers: {
+    marginTop: space.md,
+    marginHorizontal: space.screen,
+    paddingVertical: space.lg,
+    // 글자를 키워도 보너스 번호까지 한 줄에 들어가도록 옆 여백을 줄인다
+    paddingHorizontal: space.md,
+    alignItems: 'center' as const,
+    borderRadius: radius.card,
+    backgroundColor: theme.tint,
+  },
   label: { ...typeScale.body, color: theme.muted, textAlign: 'center' as const },
   timeLeft: { ...typeScale.amount, ...tabularNumbers, color: theme.strong, textAlign: 'center' as const },
   note: { ...typeScale.caption, color: theme.muted, textAlign: 'center' as const },
@@ -59,17 +70,9 @@ export const drawPanelStyles = (theme: Theme) => ({
   },
   plusSpace: { width: PLUS_WIDTH },
   emptyBall: (scale: number) => {
-    const diameter: number = ballSize.draw * scale;
+    const diameter: number = ballSize.row * scale;
     return { width: diameter, height: diameter, borderRadius: diameter / 2, backgroundColor: theme.line };
   },
-  firstPrize: {
-    flexDirection: 'row' as const,
-    flexWrap: 'wrap' as const,
-    justifyContent: 'center' as const,
-    columnGap: 6,
-  },
-  firstPrizeLabel: { ...typeScale.body, color: theme.strong },
-  firstPrizeAmount: { ...typeScale.body, ...tabularNumbers, fontWeight: '700' as const, color: theme.strong },
   table: { marginTop: space.md, marginHorizontal: space.screen },
   prizeRow: (isFirst: boolean) => {
     let borderTopWidth: number = 1;

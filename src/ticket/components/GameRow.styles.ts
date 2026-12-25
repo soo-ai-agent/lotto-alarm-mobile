@@ -1,4 +1,4 @@
-import { ballSize, palette, radius, size, space, typeScale } from '../../common/design/tokens';
+import { ballSize, palette, size, space, typeScale } from '../../common/design/tokens';
 import { GameResultKind } from '../enums/ticketCard';
 import type { Theme } from '../../common/design/tokens';
 
@@ -7,7 +7,7 @@ const GAME_LABEL_WIDTH: number = 16;
 const BADGE_RADIUS: number = 6;
 
 export const gameRowStyles = (theme: Theme) => {
-  /** 3~5등은 노랑, 1·2등은 파랑 — 그 밖의 줄에는 색을 넣지 않는다 */
+  /** 등수 표시의 바탕 — 3~5등은 노랑, 1·2등은 파랑 */
   const rankColors: Record<GameResultKind, string> = {
     [GameResultKind.PENDING]: 'transparent',
     [GameResultKind.NO_MATCH]: 'transparent',
@@ -15,20 +15,14 @@ export const gameRowStyles = (theme: Theme) => {
     [GameResultKind.TOP_PRIZE]: theme.primary,
   };
   return {
-    row: (kind: GameResultKind) => ({
+    row: {
       minHeight: size.touch,
-      // 테두리가 카드 안쪽 여백으로 8 나가 번호 공이 다른 줄과 같은 자리에 선다
-      marginHorizontal: -space.sm,
-      paddingHorizontal: space.sm,
       flexDirection: 'row' as const,
       flexWrap: 'wrap' as const,
       alignItems: 'center' as const,
       columnGap: space.sm,
       rowGap: space.xs,
-      borderRadius: radius.control,
-      borderWidth: size.winBorder,
-      borderColor: rankColors[kind],
-    }),
+    },
     label: { ...typeScale.body, fontWeight: '700' as const, width: GAME_LABEL_WIDTH, color: theme.strong },
     /** 공 여섯 개를 글자와 결과 칸 사이에 고르게 펼친다 — 간격은 공 사이 8 까지만 벌어진다 */
     balls: (scale: number) => ({

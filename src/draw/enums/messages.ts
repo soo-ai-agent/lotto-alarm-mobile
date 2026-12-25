@@ -25,8 +25,6 @@ export enum DrawPanelMessages {
   CHECKING = '결과를 확인하고 있어요',
   /** 당첨번호 여섯 개와 보너스 번호 사이 */
   PLUS = '+',
-  FIRST_PRIZE = '1등 당첨금',
-  FIRST_PRIZE_COUNT = '(당첨게임 수 {count}개)',
   PRIZE_PENDING = '당첨금은 아직 발표 전이에요',
   PRIZE_ROW_COUNT = '{count}게임',
   FETCH_FAILED_BODY = '인터넷 연결을 확인해 주세요.\n등록한 용지는 그대로 있어요.',

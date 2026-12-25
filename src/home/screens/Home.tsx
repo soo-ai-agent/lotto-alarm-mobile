@@ -25,27 +25,29 @@ export default function HomeScreen(): React.ReactElement {
   return (
     <View style={styles.screen}>
       <SafeAreaView style={styles.screen}>
-        <ScrollView
-          contentContainerStyle={styles.scroll}
-          refreshControl={<RefreshControl refreshing={view.isRefreshing} onRefresh={view.onRefresh} />}
-        >
-          <RoundNav {...view.roundNav} />
-          {view.drawTabs.length > 0 && (
-            <View style={styles.drawTabs}>
-              <UnderlineTabs tabs={view.drawTabs} accessibilityLabel={DrawTabMessages.LABEL} />
+        <View style={styles.swipeArea} {...view.roundSwipe}>
+          <ScrollView
+            contentContainerStyle={styles.scroll}
+            refreshControl={<RefreshControl refreshing={view.isRefreshing} onRefresh={view.onRefresh} />}
+          >
+            <RoundNav {...view.roundNav} />
+            {view.drawTabs.length > 0 && (
+              <View style={styles.drawTabs}>
+                <UnderlineTabs tabs={view.drawTabs} accessibilityLabel={DrawTabMessages.LABEL} />
+              </View>
+            )}
+            <DrawPanel content={view.drawPanel} onRetry={view.onRetry} />
+            {view.isReady && <MyTickets {...view.myTickets} onRegister={view.onOpenScan} />}
+            {view.myTickets.cards.length > 0 && (
+              <View style={styles.cta}>
+                <Button label={HomeMessages.ADD_TICKET_CTA} kind={ButtonKind.PRIMARY} onPress={view.onOpenScan} />
+              </View>
+            )}
+            <View style={styles.settings}>
+              <Button label={HomeMessages.OPEN_SETTINGS} kind={ButtonKind.QUIET} onPress={view.onOpenSettings} />
             </View>
-          )}
-          <DrawPanel content={view.drawPanel} onRetry={view.onRetry} />
-          {view.isReady && <MyTickets {...view.myTickets} onRegister={view.onOpenScan} />}
-          {view.myTickets.cards.length > 0 && (
-            <View style={styles.cta}>
-              <Button label={HomeMessages.ADD_TICKET_CTA} kind={ButtonKind.PRIMARY} onPress={view.onOpenScan} />
-            </View>
-          )}
-          <View style={styles.settings}>
-            <Button label={HomeMessages.OPEN_SETTINGS} kind={ButtonKind.QUIET} onPress={view.onOpenSettings} />
-          </View>
-        </ScrollView>
+          </ScrollView>
+        </View>
         {view.isAdVisible && <AdBanner />}
       </SafeAreaView>
 

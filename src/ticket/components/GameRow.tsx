@@ -9,7 +9,7 @@ import { GameResultKind } from '../enums/ticketCard';
 import { gameRowStyles } from './GameRow.styles';
 import type { GameRowView } from '../lib/ticketCards';
 
-/** 용지 안의 게임 한 줄 — 게임 글자 · 번호 공 6개 · 결과. 당첨 줄은 안을 칠하지 않고 등수 색 테두리만 두른다 */
+/** 용지 안의 게임 한 줄 — 게임 글자 · 번호 공 6개 · 결과. 당첨 줄은 결과 칸의 등수 표시로만 알린다 */
 export function GameRow({ label, balls, result }: GameRowView): React.ReactElement {
   const styles = useStyles(gameRowStyles);
   const scale: number = useTextScale();
@@ -21,7 +21,7 @@ export function GameRow({ label, balls, result }: GameRowView): React.ReactEleme
   const isBadge: boolean = result.kind === GameResultKind.PRIZE || result.kind === GameResultKind.TOP_PRIZE;
 
   return (
-    <View style={styles.row(result.kind)}>
+    <View style={styles.row}>
       <AppText style={styles.label}>{label}</AppText>
       <View style={styles.balls(scale)}>{ballViews}</View>
       {/* 글자를 키워 한 줄에 안 들어가면 결과가 번호 아래로 내려간다 */}

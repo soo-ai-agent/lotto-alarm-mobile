@@ -1,4 +1,4 @@
-import { ballFont, ballSize, palette, size as sizes, tabularNumbers } from '../design/tokens';
+import { ballFont, ballSize, palette, tabularNumbers } from '../design/tokens';
 import { BallLook, BallSize } from '../enums/lotto';
 import type { Theme } from '../design/tokens';
 
@@ -30,13 +30,12 @@ export const ballStyles = (theme: Theme) => ({
     const diameter: number = ballSize[size] * scale;
     let backgroundColor: string = ballColor(value);
     let borderWidth: number = 0;
-    let borderColor: string = theme.outline;
+    let borderColor: string = 'transparent';
     if (look === BallLook.PLAIN) {
       backgroundColor = theme.inset;
     }
-    if (look === BallLook.OUTLINED) {
+    if (look === BallLook.MISSED) {
       backgroundColor = 'transparent';
-      borderWidth = sizes.winBorder;
     }
     if (look === BallLook.BONUS) {
       borderWidth = BONUS_RING_WIDTH;
@@ -58,7 +57,7 @@ export const ballStyles = (theme: Theme) => ({
     if (look === BallLook.PLAIN) {
       color = theme.strong;
     }
-    if (look === BallLook.OUTLINED) {
+    if (look === BallLook.MISSED) {
       color = theme.muted;
     }
     return { ...ballFont[size], ...tabularNumbers, fontWeight: '700' as const, color };

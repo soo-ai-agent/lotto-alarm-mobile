@@ -2,7 +2,6 @@ import { toDrawPanel, type DrawPanelContent, type DrawPanelSource } from '../lib
 import { DrawPanelKind, DrawTab } from '../enums/drawPanel';
 import { DrawStatus, Rank } from '../../common/enums/lotto';
 import { sampleDraw } from '../../common/__tests__/fixtures';
-import type { Draw } from '../../common/types/lotto';
 
 // 1254회는 2026-12-12(토) 20:35 KST(11:35 UTC)에 추첨하고 20:00 KST 에 판매를 마감한다
 const ROUND: number = 1254;
@@ -60,18 +59,8 @@ describe('추첨 시각 뒤 결과가 없을 때', () => {
 });
 
 describe('추첨 완료', () => {
-  it('당첨번호 탭은 당첨번호와 1등 당첨금·당첨 게임 수를 낸다', () => {
-    expect(toDrawPanel(drawn)).toEqual({
-      kind: DrawPanelKind.NUMBERS, numbers: [3, 11, 17, 26, 34, 42], bonus: 7,
-      firstPrize: { isAnnounced: true, amount: '25억 9,252만 5,282원', countLabel: '(당첨게임 수 11개)' },
-    });
-  });
-
-  it('당첨금 집계 전이면 1등 당첨금 자리에 발표 전임을 알린다', () => {
-    const pending: Draw = { ...sampleDraw, prizeByRank: { ...sampleDraw.prizeByRank, [Rank.FIFTH]: 0 } };
-    expect(toDrawPanel({ ...drawn, drawState: { status: DrawStatus.DRAWN, draw: pending } })).toMatchObject({
-      kind: DrawPanelKind.NUMBERS, firstPrize: { isAnnounced: false },
-    });
+  it('당첨번호 탭은 당첨번호와 보너스 번호를 낸다', () => {
+    expect(toDrawPanel(drawn)).toEqual({ kind: DrawPanelKind.NUMBERS, numbers: [3, 11, 17, 26, 34, 42], bonus: 7 });
   });
 
   it('당첨금액 탭은 1~5등의 당첨금과 당첨 게임 수를 낸다', () => {

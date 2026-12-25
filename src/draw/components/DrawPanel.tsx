@@ -87,29 +87,17 @@ function DrawnNumbers({ content }: { content: NumbersContent }): React.ReactElem
   const styles = useStyles(drawPanelStyles);
   const balls: React.ReactElement[] = [];
   for (const number of content.numbers) {
-    balls.push(<Ball key={number} value={number} size={BallSize.DRAW} look={BallLook.FILLED} />);
+    balls.push(<Ball key={number} value={number} size={BallSize.ROW} look={BallLook.FILLED} />);
   }
   return (
-    <View accessibilityLabel={DrawPanelMessages.LABEL} style={styles.panel}>
+    <View accessibilityLabel={DrawPanelMessages.LABEL} style={styles.numbers}>
       <View style={styles.balls}>
         {balls}
         <View style={styles.bonus}>
           <AppText style={styles.plus}>{DrawPanelMessages.PLUS}</AppText>
-          <Ball value={content.bonus} size={BallSize.DRAW} look={BallLook.FILLED} />
+          <Ball value={content.bonus} size={BallSize.ROW} look={BallLook.FILLED} />
         </View>
       </View>
-      {!content.firstPrize.isAnnounced && <AppText style={styles.label}>{DrawPanelMessages.PRIZE_PENDING}</AppText>}
-      {content.firstPrize.isAnnounced && (
-        <View style={styles.firstPrize}>
-          <AppText style={styles.firstPrizeLabel}>
-            {DrawPanelMessages.FIRST_PRIZE}{' '}
-            <AppText style={styles.firstPrizeAmount}>{content.firstPrize.amount}</AppText>
-          </AppText>
-          {content.firstPrize.countLabel !== '' && (
-            <AppText style={styles.label}>{content.firstPrize.countLabel}</AppText>
-          )}
-        </View>
-      )}
     </View>
   );
 }

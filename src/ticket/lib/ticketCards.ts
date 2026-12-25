@@ -80,7 +80,7 @@ function toGameRow(game: Game, drawState: DrawState): GameRowView {
 /** 맞힌 번호만 색 공으로 채운다 — 2등을 만든 보너스 번호에는 파란 테를 두른다 */
 function toBallLook(value: number, verdict: GameVerdict, draw: Draw): BallLook {
   if (!verdict.matched.includes(value)) {
-    return BallLook.OUTLINED;
+    return BallLook.MISSED;
   }
   if (verdict.rank === Rank.SECOND && value === draw.bonus) {
     return BallLook.BONUS;

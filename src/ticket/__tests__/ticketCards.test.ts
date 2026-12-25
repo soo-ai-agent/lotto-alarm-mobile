@@ -47,7 +47,7 @@ describe('게임 줄', () => {
     const game: GameRowView = firstGame([3, 11, 17, 40, 44, 45], drawn);
     expect(game.result).toEqual({ kind: GameResultKind.PRIZE, text: '5등' });
     expect(looksOf(game)).toEqual([
-      BallLook.FILLED, BallLook.FILLED, BallLook.FILLED, BallLook.OUTLINED, BallLook.OUTLINED, BallLook.OUTLINED,
+      BallLook.FILLED, BallLook.FILLED, BallLook.FILLED, BallLook.MISSED, BallLook.MISSED, BallLook.MISSED,
     ]);
   });
 

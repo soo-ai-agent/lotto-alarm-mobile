@@ -17,16 +17,11 @@ export interface PrizeRow {
   countLabel: string;
 }
 
-export type FirstPrize =
-  | { isAnnounced: false }
-  /** countLabel — 당첨 게임 수를 아직 못 받았으면 빈 문자열 */
-  | { isAnnounced: true; amount: string; countLabel: string };
-
 export type DrawPanelContent =
   | { kind: DrawPanelKind.COUNTDOWN; label: string; timeLeft: string; note: string }
   /** note — 덧붙일 말이 없으면 빈 문자열 */
   | { kind: DrawPanelKind.WAITING; title: string; note: string }
-  | { kind: DrawPanelKind.NUMBERS; numbers: number[]; bonus: number; firstPrize: FirstPrize }
+  | { kind: DrawPanelKind.NUMBERS; numbers: number[]; bonus: number }
   | { kind: DrawPanelKind.PRIZES; rows: PrizeRow[] }
   /** body — 덧붙일 말이 없으면 빈 문자열 */
   | { kind: DrawPanelKind.NOTICE; title: string; body: string; canRetry: boolean };
@@ -68,19 +63,7 @@ function toDrawnPanel(draw: Draw, tab: DrawTab): DrawPanelContent {
   if (tab === DrawTab.PRIZES) {
     return toPrizes(draw);
   }
-  return { kind: DrawPanelKind.NUMBERS, numbers: draw.numbers, bonus: draw.bonus, firstPrize: toFirstPrize(draw) };
-}
-
-function toFirstPrize(draw: Draw): FirstPrize {
-  if (!isPrizeAnnounced(draw)) {
-    return { isAnnounced: false };
-  }
-  let countLabel: string = '';
-  if (hasWinnerCounts(draw)) {
-    const count: string = draw.winnerCountByRank[Rank.FIRST].toLocaleString('ko-KR');
-    countLabel = fillMessage(DrawPanelMessages.FIRST_PRIZE_COUNT, { count });
-  }
-  return { isAnnounced: true, amount: formatWon(draw.prizeByRank[Rank.FIRST]), countLabel };
+  return { kind: DrawPanelKind.NUMBERS, numbers: draw.numbers, bonus: draw.bonus };
 }
 
 function toPrizes(draw: Draw): DrawPanelContent {

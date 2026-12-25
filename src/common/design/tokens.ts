@@ -3,7 +3,7 @@ export const palette = {
   ball: { first: '#FEC005', second: '#69C8F2', third: '#FF7272', fourth: '#AAAAAA', fifth: '#B0D840' },
   /** 색 공 위의 숫자 */
   ballInk: '#1F1F1F',
-  /** 3~5등 등수 표시와 당첨 줄 테두리 */
+  /** 3~5등 등수 표시 */
   win: '#FEC005',
   onWin: '#1F1F1F',
   /** 시트·축하 연출 뒤에 까는 막 */
@@ -98,7 +98,7 @@ export const size = {
   /** 여러 장을 넘길 때의 점 표시 — 지금 보는 장은 길게 그린다 */
   dot: 6,
   dotCurrent: 16,
-  /** 당첨 줄 테두리 두께, 못 맞힌 공 테두리 두께 */
+  /** 직접 입력의 빈 번호 칸 테두리 두께 */
   winBorder: 1.5,
 } as const;
 

@@ -37,7 +37,8 @@ export function TicketCarousel({
   }
 
   return (
-    <View>
+    // 여러 장을 옆으로 넘기는 끌기는 여기서 끝낸다 — 바깥(홈의 회차 넘기기)이 같은 끌기를 가져가지 못하게
+    <View onMoveShouldSetResponder={() => !isSingle} onResponderTerminationRequest={() => false}>
       <ScrollView
         ref={pagerRef}
         horizontal
