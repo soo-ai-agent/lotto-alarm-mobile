@@ -33,7 +33,11 @@ export type TicketClaim =
 
 export interface TicketCardView {
   id: string;
+  /** 붙인 이름, 없으면 순번('용지 1') */
   title: string;
+  /** 붙인 이름 그대로 — 이름 시트의 입력 칸이 이 값으로 시작한다. 없으면 빈 문자열 */
+  name: string;
+  renameLabel: string;
   deleteLabel: string;
   games: GameRowView[];
   claim: TicketClaim;
@@ -47,14 +51,21 @@ export function toTicketCards(tickets: Ticket[], drawState: DrawState): TicketCa
   const cards: TicketCardView[] = [];
   for (const [index, ticket] of tickets.entries()) {
     const order: number = index + 1;
-    const title: string = fillMessage(TicketCardMessages.TITLE, { order });
+    let title: string = fillMessage(TicketCardMessages.TITLE, { order });
+    let deleteTitle: string = toDeleteTitle(title, order);
+    if (ticket.name !== '') {
+      title = ticket.name;
+      deleteTitle = fillMessage(TicketDeleteMessages.TITLE_NAMED, { name: ticket.name });
+    }
     cards.push({
       id: ticket.id,
       title,
+      name: ticket.name,
+      renameLabel: fillMessage(TicketCardMessages.RENAME_LABEL, { title }),
       deleteLabel: fillMessage(TicketCardMessages.DELETE_LABEL, { title }),
       games: ticket.games.map((game) => toGameRow(game, drawState)),
       claim: toClaim(ticket, drawState),
-      deleteTitle: toDeleteTitle(title, order),
+      deleteTitle,
       deleteMeta: fillMessage(TicketDeleteMessages.META, {
         round: ticket.round,
         registeredDate: formatRegisteredDate(ticket.registeredAt),

@@ -23,6 +23,7 @@ function ticketWith(...numberSets: number[][]): Ticket {
     id: 'ticket-1',
     round: 1237,
     registeredAt: '2026-08-10T03:00:00.000Z',
+    name: '',
     source: TicketSource.QR,
     games: numberSets.map((numbers, index) => ({ label: labels[index], mode: PickMode.AUTO, numbers })),
   };
@@ -94,5 +95,21 @@ describe('용지 카드', () => {
   it('삭제 확인 보조 줄에 회차·등록일·등록 경로·게임 수를 적는다', () => {
     const [card]: TicketCardView[] = toTicketCards([ticketWith([1, 2, 3, 4, 5, 6])], waiting);
     expect(card.deleteMeta).toBe('1237회 · 8월 10일 QR로 등록 · 게임 1개');
+  });
+});
+
+describe('용지 이름', () => {
+  it('붙인 이름이 있으면 순번 대신 그 이름으로 부른다', () => {
+    const named: Ticket = { ...ticketWith([1, 2, 3, 4, 5, 6]), name: '회사 동료와' };
+    expect(toTicketCards([named], waiting)[0]).toMatchObject({
+      title: '회사 동료와', name: '회사 동료와', renameLabel: '회사 동료와 이름 바꾸기',
+      deleteTitle: "'회사 동료와' 용지를 삭제할까요?",
+    });
+  });
+
+  it('이름이 없으면 순번으로 부른다', () => {
+    expect(toTicketCards([ticketWith([1, 2, 3, 4, 5, 6])], waiting)[0]).toMatchObject({
+      title: '용지 1', name: '', deleteTitle: '용지 1을 삭제할까요?',
+    });
   });
 });

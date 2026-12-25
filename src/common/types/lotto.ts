@@ -12,6 +12,8 @@ export interface Ticket {
   games: Game[];
   registeredAt: string;
   source: TicketSource;
+  /** 사용자가 붙인 이름 — 안 붙였으면 빈 문자열이고 화면은 순번('용지 1')으로 부른다 */
+  name: string;
 }
 
 export interface Draw {

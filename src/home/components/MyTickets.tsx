@@ -16,7 +16,7 @@ interface MyTicketsProps extends MyTicketsView {
 
 /** 홈의 내 용지 — 그 회차에 등록한 용지가 없으면 찍으면 얻는 것, 번호가 들어올 빈 자리, 찍기 버튼을 한 카드에 그린다 */
 export function MyTickets({
-  title, wonLabel, emptyTitle, cards, selectedIndex, pagerRef, pager, ticketDelete, payoutGuide, onRegister,
+  title, wonLabel, emptyTitle, cards, selectedIndex, pagerRef, pager, ticketRename, ticketDelete, payoutGuide, onRegister,
 }: MyTicketsProps): React.ReactElement {
   const styles = useStyles(myTicketsStyles);
 
@@ -50,6 +50,7 @@ export function MyTickets({
         selectedIndex={selectedIndex}
         pagerRef={pagerRef}
         pager={pager}
+        onAskRename={ticketRename.onAsk}
         onAskDelete={ticketDelete.onAsk}
         onOpenPayout={payoutGuide.onOpen}
       />

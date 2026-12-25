@@ -15,6 +15,7 @@ import { Celebration } from '../../draw/components/Celebration';
 import { DrawTabMessages } from '../../draw/enums/messages';
 import { HomeMessages } from '../enums/messages';
 import { TicketDeleteSheet } from '../../ticket/components/TicketDeleteSheet';
+import { TicketRenameSheet } from '../../ticket/components/TicketRenameSheet';
 import { PayoutSheet } from '../../ticket/components/PayoutSheet';
 import { AdBanner } from '../../ads/AdBanner';
 
@@ -52,6 +53,7 @@ export default function HomeScreen(): React.ReactElement {
       </SafeAreaView>
 
       <RoundSelectSheet {...view.roundSelectSheet} />
+      <TicketRenameSheet {...view.myTickets.ticketRename} />
       <TicketDeleteSheet {...view.myTickets.ticketDelete} />
       <PayoutSheet {...view.myTickets.payoutGuide} />
 

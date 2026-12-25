@@ -1,8 +1,10 @@
 import React from 'react';
-import { Modal, Pressable, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStyles } from '../design/useStyles';
 import { bottomSheetStyles } from './BottomSheet.styles';
+
+const KEYBOARD_BEHAVIOR = Platform.select({ ios: 'padding' as const, default: 'height' as const });
 
 interface BottomSheetProps {
   isVisible: boolean;
@@ -20,13 +22,14 @@ export function BottomSheet({ isVisible, isTall, onClose, children }: BottomShee
 
   return (
     <Modal visible={isVisible} transparent animationType="slide" onRequestClose={onClose}>
-      <View style={styles.overlay}>
+      {/* 입력 칸이 있는 시트(용지 이름)는 키보드가 올라오면 그만큼 위로 민다 */}
+      <KeyboardAvoidingView behavior={KEYBOARD_BEHAVIOR} style={styles.overlay}>
         <Pressable style={styles.backdrop} onPress={onClose} accessible={false} />
         <View style={styles.sheet(isTall, bottomInset)}>
           <View style={styles.grabber} />
           {children}
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }

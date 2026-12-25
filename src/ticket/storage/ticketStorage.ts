@@ -8,6 +8,7 @@ interface TicketRow {
   round: number;
   registered_at: string;
   source: string;
+  name: string;
 }
 
 interface GameRow {
@@ -20,7 +21,7 @@ interface GameRow {
 export async function readTickets(): Promise<Ticket[]> {
   const database: SQLiteDatabase = await getDatabase();
   const ticketRows: TicketRow[] = await database.getAllAsync(
-    'SELECT id, round, registered_at, source FROM tickets ORDER BY round DESC, registered_at DESC',
+    'SELECT id, round, registered_at, source, name FROM tickets ORDER BY round DESC, registered_at DESC',
   );
   const gameRows: GameRow[] = await database.getAllAsync(
     'SELECT ticket_id, label, mode, numbers FROM games ORDER BY position',
@@ -31,6 +32,7 @@ export async function readTickets(): Promise<Ticket[]> {
     round: ticketRow.round,
     registeredAt: ticketRow.registered_at,
     source: parseEnumColumn(TicketSource, ticketRow.source, 'tickets.source'),
+    name: ticketRow.name,
     games: gameRows.filter((gameRow) => gameRow.ticket_id === ticketRow.id).map(toGame),
   }));
 }
@@ -38,11 +40,12 @@ export async function readTickets(): Promise<Ticket[]> {
 export function insertTicket(ticket: Ticket): Promise<void> {
   return runInTransaction(async (database) => {
     await database.runAsync(
-      'INSERT INTO tickets (id, round, registered_at, source) VALUES (?, ?, ?, ?)',
+      'INSERT INTO tickets (id, round, registered_at, source, name) VALUES (?, ?, ?, ?, ?)',
       ticket.id,
       ticket.round,
       ticket.registeredAt,
       ticket.source,
+      ticket.name,
     );
     for (const [position, game] of ticket.games.entries()) {
       await database.runAsync(
@@ -55,6 +58,11 @@ export function insertTicket(ticket: Ticket): Promise<void> {
       );
     }
   });
+}
+
+export async function updateTicketName(id: string, name: string): Promise<void> {
+  const database: SQLiteDatabase = await getDatabase();
+  await database.runAsync('UPDATE tickets SET name = ? WHERE id = ?', name, id);
 }
 
 export async function deleteTicket(id: string): Promise<void> {

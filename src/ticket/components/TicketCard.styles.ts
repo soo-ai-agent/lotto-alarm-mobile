@@ -23,7 +23,17 @@ export const ticketCardStyles = (theme: Theme) => ({
     justifyContent: 'space-between' as const,
     gap: space.sm,
   },
-  title: { ...typeScale.body, fontWeight: '700' as const, color: theme.strong },
+  /** 이름을 누르면 이름 시트가 열린다 — 긴 이름은 삭제 버튼 앞에서 줄인다 */
+  renameButton: {
+    flexShrink: 1,
+    minHeight: size.touch,
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    gap: space.xs,
+  },
+  title: { ...typeScale.body, flexShrink: 1, fontWeight: '700' as const, color: theme.strong },
+  renameIconSize: 16,
+  renameIconColor: theme.muted,
   deleteButton: {
     minWidth: size.touch,
     minHeight: size.touch,

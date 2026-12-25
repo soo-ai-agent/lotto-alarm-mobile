@@ -1,6 +1,7 @@
-import { deleteTicket, insertTicket, readTickets } from '../storage/ticketStorage';
+import { deleteTicket, insertTicket, readTickets, updateTicketName } from '../storage/ticketStorage';
 import { MAX_GAMES, hasSameGames, isCompleteGame } from '../../common/lib/lottoRules';
 import { isSellableRound } from '../../common/lib/round';
+import { toTicketName } from '../lib/ticketName';
 import { parseTicketQr, type ParsedTicket } from '../lib/ticketQr';
 import { RegisterTicketResult } from '../../common/enums/results';
 import { TicketSource } from '../../common/enums/lotto';
@@ -73,9 +74,15 @@ async function register(
     games,
     source,
     registeredAt: new Date().toISOString(),
+    name: '',
   };
   await insertTicket(registered);
   return { result: RegisterTicketResult.OK, ticket: registered };
+}
+
+/** 빈 이름을 저장하면 이름을 지운 것이다 — 화면은 다시 순번으로 부른다 */
+export function renameTicket(id: string, name: string): Promise<void> {
+  return updateTicketName(id, toTicketName(name));
 }
 
 export function removeTicket(id: string): Promise<void> {

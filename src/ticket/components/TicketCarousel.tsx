@@ -13,13 +13,14 @@ interface TicketCarouselProps {
   selectedIndex: number;
   pagerRef: RefObject<ScrollView | null>;
   pager: PagerView;
+  onAskRename: (card: TicketCardView) => void;
   onAskDelete: (card: TicketCardView) => void;
   onOpenPayout: (rank: Rank) => void;
 }
 
 /** 용지가 여러 장이면 옆으로 끌어 넘긴다 — 다음 장이 오른쪽에 살짝 보이고 아래에 점 표시를 둔다 */
 export function TicketCarousel({
-  cards, selectedIndex, pagerRef, pager, onAskDelete, onOpenPayout,
+  cards, selectedIndex, pagerRef, pager, onAskRename, onAskDelete, onOpenPayout,
 }: TicketCarouselProps): React.ReactElement {
   const styles = useStyles(ticketCarouselStyles);
   const { width: windowWidth } = useWindowDimensions();
@@ -30,7 +31,12 @@ export function TicketCarousel({
   for (const [index, card] of cards.entries()) {
     cardViews.push(
       <View key={card.id} style={styles.page(windowWidth, isSingle)}>
-        <TicketCard card={card} onAskDelete={() => onAskDelete(card)} onOpenPayout={onOpenPayout} />
+        <TicketCard
+          card={card}
+          onAskRename={() => onAskRename(card)}
+          onAskDelete={() => onAskDelete(card)}
+          onOpenPayout={onOpenPayout}
+        />
       </View>,
     );
     dots.push(<View key={card.id} style={styles.dot(index === selectedIndex)} />);

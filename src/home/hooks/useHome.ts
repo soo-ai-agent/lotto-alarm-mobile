@@ -81,7 +81,7 @@ export function useHome(): HomeView {
   const myTickets: MyTicketsView = useMyTickets({
     round, tickets: roundTickets, drawState,
     requestedTicketId: params?.ticketId ?? params?.registeredTicketId ?? '',
-    onDeleted: () => void ticketStore.load(),
+    onChanged: () => void ticketStore.load(),
   });
 
   const isPrizesTab: boolean = drawState.status === DrawStatus.DRAWN && drawTab.tab === DrawTab.PRIZES;
@@ -92,7 +92,8 @@ export function useHome(): HomeView {
     drawTabs = drawTab.tabs;
   }
   const isSheetOpen: boolean =
-    roundSelect.sheet.isVisible || myTickets.ticketDelete.state.isOpen || myTickets.payoutGuide.state.isOpen;
+    roundSelect.sheet.isVisible || myTickets.ticketRename.state.isOpen || myTickets.ticketDelete.state.isOpen ||
+    myTickets.payoutGuide.state.isOpen;
   // 조회에 실패했거나 시트·축하 연출이 떠 있는 동안에는 광고를 보이지 않는다
   const hasFetchFailureNotice: boolean = drawPanel.kind === DrawPanelKind.NOTICE && drawPanel.canRetry;
   const isAdVisible: boolean = !hasFetchFailureNotice && !isSheetOpen && !drawCheck.celebrationState.isShown;

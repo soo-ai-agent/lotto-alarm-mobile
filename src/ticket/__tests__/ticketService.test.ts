@@ -13,6 +13,7 @@ const saved: Ticket = {
   id: 'ticket-1',
   round: 1157,
   registeredAt: '2026-08-08T00:00:00.000Z',
+  name: '',
   source: TicketSource.QR,
   games: [
     { label: GameLabel.A, mode: PickMode.AUTO, numbers: [3, 8, 11, 24, 33, 40] },

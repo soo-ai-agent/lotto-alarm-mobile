@@ -12,12 +12,13 @@ import type { TicketCardView } from '../lib/ticketCards';
 
 interface TicketCardProps {
   card: TicketCardView;
+  onAskRename: () => void;
   onAskDelete: () => void;
   onOpenPayout: (rank: Rank) => void;
 }
 
 /** 그 회차의 내 용지 한 장 — 옅은 회색 면. 당첨 게임이 있으면 맨 아래 한 줄에 당첨금 합계와 받는 방법을 둔다 */
-export function TicketCard({ card, onAskDelete, onOpenPayout }: TicketCardProps): React.ReactElement {
+export function TicketCard({ card, onAskRename, onAskDelete, onOpenPayout }: TicketCardProps): React.ReactElement {
   const styles = useStyles(ticketCardStyles);
   const { claim } = card;
 
@@ -29,7 +30,15 @@ export function TicketCard({ card, onAskDelete, onOpenPayout }: TicketCardProps)
   return (
     <View style={styles.card(claim.hasPrize)}>
       <View style={styles.header}>
-        <AppText style={styles.title}>{card.title}</AppText>
+        <Pressable
+          onPress={onAskRename}
+          accessibilityRole="button"
+          accessibilityLabel={card.renameLabel}
+          style={styles.renameButton}
+        >
+          <AppText style={styles.title} numberOfLines={1}>{card.title}</AppText>
+          <Icon name={IconName.EDIT} size={styles.renameIconSize} color={styles.renameIconColor} />
+        </Pressable>
         <Pressable
           onPress={onAskDelete}
           accessibilityRole="button"

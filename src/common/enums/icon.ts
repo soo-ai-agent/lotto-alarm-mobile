@@ -7,5 +7,6 @@ export enum IconName {
   CHECK = 'check',
   SETTINGS = 'settings',
   CAMERA = 'camera',
+  EDIT = 'edit',
   CAMERA_OFF = 'camera-off',
 }

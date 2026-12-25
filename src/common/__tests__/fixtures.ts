@@ -21,7 +21,7 @@ export const NO_PRIZE_NUMBERS: number[] = [1, 2, 4, 5, 6, 8];
 /** 게임 하나짜리 용지 */
 export function sampleTicket(id: string, round: number, numbers: number[]): Ticket {
   return {
-    id, round, registeredAt: '2026-12-01T03:00:00.000Z', source: TicketSource.QR,
+    id, round, registeredAt: '2026-12-01T03:00:00.000Z', source: TicketSource.QR, name: '',
     games: [{ label: GameLabel.A, mode: PickMode.AUTO, numbers }],
   };
 }

@@ -60,7 +60,7 @@ function ticketWith(id: string, numbersByGame: number[][]): Ticket {
   for (const [index, numbers] of numbersByGame.entries()) {
     games.push({ label: Object.values(GameLabel)[index], mode: PickMode.AUTO, numbers });
   }
-  return { id, round: 1156, registeredAt: '2026-07-30T00:00:00.000Z', source: TicketSource.QR, games };
+  return { id, round: 1156, registeredAt: '2026-07-30T00:00:00.000Z', source: TicketSource.QR, name: '', games };
 }
 
 describe('hasSameGames', () => {
