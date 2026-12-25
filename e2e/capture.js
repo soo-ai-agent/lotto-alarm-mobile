@@ -531,6 +531,10 @@ async function main() {
       await page.getByRole('tab', { name: '당첨금액' }).locator('visible=true').first().click({ timeout: 8000 });
       await settle(page, 300);
       await expectVisible(page, ['1등', '2,439,186게임']);
+      // 당첨금액 탭에는 내 용지가 없다
+      if (await page.getByText('용지 1', { exact: true }).locator('visible=true').count() !== 0) {
+        throw new Error('당첨금액 탭에 내 용지가 보인다');
+      }
       await capture('home-prizes');
       await page.getByRole('tab', { name: '당첨번호' }).locator('visible=true').first().click({ timeout: 8000 });
       await settle(page, 300);

@@ -37,8 +37,8 @@ export default function HomeScreen(): React.ReactElement {
               </View>
             )}
             <DrawPanel content={view.drawPanel} onRetry={view.onRetry} />
-            {view.isReady && <MyTickets {...view.myTickets} onRegister={view.onOpenScan} />}
-            {view.myTickets.cards.length > 0 && (
+            {view.isMyTicketsVisible && <MyTickets {...view.myTickets} onRegister={view.onOpenScan} />}
+            {view.isMyTicketsVisible && view.myTickets.cards.length > 0 && (
               <View style={styles.cta}>
                 <Button label={HomeMessages.ADD_TICKET_CTA} kind={ButtonKind.PRIMARY} onPress={view.onOpenScan} />
               </View>

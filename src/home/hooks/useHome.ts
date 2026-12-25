@@ -13,7 +13,7 @@ import { usePullToRefresh, type PullToRefresh } from './usePullToRefresh';
 import { currentRound } from '../../common/lib/round';
 import { toDrawState } from '../../common/lib/lottoRules';
 import { toDrawPanel, type DrawPanelContent } from '../../draw/lib/drawPanel';
-import { DrawPanelKind } from '../../draw/enums/drawPanel';
+import { DrawPanelKind, DrawTab } from '../../draw/enums/drawPanel';
 import { DrawStatus } from '../../common/enums/lotto';
 import { Route } from '../../common/enums/routes';
 import type { RootStackParamList, StackNavigation } from '../../common/types/navigation';
@@ -21,8 +21,8 @@ import type { CelebrationState, DrawState, Ticket } from '../../common/types/lot
 import type { SelectOption } from '../../common/types/selectOption';
 
 export interface HomeView extends PullToRefresh {
-  /** 저장된 용지를 읽기 전에는 내 용지 자리를 비워 둔다 — 빈 상태가 잠깐 보였다 사라지지 않게 */
-  isReady: boolean;
+  /** 저장된 용지를 읽기 전(빈 상태가 잠깐 보였다 사라지지 않게)과 당첨금액 탭에서는 내 용지를 그리지 않는다 */
+  isMyTicketsVisible: boolean;
   roundNav: RoundNavView;
   /** 화면을 좌우로 끌어 회차를 옮긴다 */
   roundSwipe: RoundSwipeHandlers;
@@ -84,6 +84,9 @@ export function useHome(): HomeView {
     onDeleted: () => void ticketStore.load(),
   });
 
+  const isPrizesTab: boolean = drawState.status === DrawStatus.DRAWN && drawTab.tab === DrawTab.PRIZES;
+  const isMyTicketsVisible: boolean = isReady && !isPrizesTab;
+
   let drawTabs: SelectOption[] = [];
   if (drawState.status === DrawStatus.DRAWN) {
     drawTabs = drawTab.tabs;
@@ -95,7 +98,7 @@ export function useHome(): HomeView {
   const isAdVisible: boolean = !hasFetchFailureNotice && !isSheetOpen && !drawCheck.celebrationState.isShown;
 
   return {
-    isReady, roundNav: roundSelect.nav, roundSwipe, roundSelectSheet: roundSelect.sheet, drawTabs, drawPanel, myTickets,
+    isMyTicketsVisible, roundNav: roundSelect.nav, roundSwipe, roundSelectSheet: roundSelect.sheet, drawTabs, drawPanel, myTickets,
     isAdVisible, celebrationState: drawCheck.celebrationState,
     ...pullToRefresh,
     onRetry: () => void runCheck(''),
